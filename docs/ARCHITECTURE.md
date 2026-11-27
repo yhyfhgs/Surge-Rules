@@ -53,7 +53,8 @@ is the only terminal rule. No mixed LAN or unconditional GEOIP,CN tail is emitte
 
 Within a list, all rules share a policy. `tools/sort_lists.py` canonicalizes type
 buckets and ordering without changing routing. Cross-list order is semantic;
-manifest sections only control rendered comments.
+manifest sections label logical groups, and distributed lists and rendered
+`[Rule]` / `[Host]` blocks are emitted without `#` comment lines.
 
 ## ProxyGFW contract
 

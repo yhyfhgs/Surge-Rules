@@ -1,10 +1,3 @@
-# AUTO-GENERATED — Clash(Mihomo) classical 规则，由 ../lists/Europe.list 派生
-# 勿手工编辑；修改 Surge 源后运行 python3 tools/surge2clash.py 重新生成
-
-# Europe — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN-SUFFIX,1und1.de
 DOMAIN-SUFFIX,abnamro.nl
 DOMAIN-SUFFIX,airfrance.com

@@ -19,22 +19,10 @@ BASE_URL = "https://cdn.jsdelivr.net/gh/yhyfhgs/surge-rules@main/lists"
 
 
 def render_rules(entries, base_url=BASE_URL):
-    """Render the [Rule] block, one ``# <index> <section>`` header per section.
-
-    Sections are the manifest's own grouping (validated contiguous there); the
-    index is derived from the order of first appearance so the numbers can never
-    drift out of sync with the manifest. The headers are comments, so they change
-    nothing about matching: Surge, the analyzer, the audit engine, and the
-    scenario engine all drop ``#`` lines before parsing.
-    """
+    """Render the [Rule] block in canonical manifest order without comment lines."""
     v2 = getattr(entries, "version", 1) == 2
     lines = ["[Rule]"] + ([] if v2 else ["RULE-SET,SYSTEM,DIRECT"])
-    section, index = None, -1
     for entry in entries:
-        if entry["section"] != section:
-            section = entry["section"]
-            index += 1
-            lines.append("# %d %s" % (index, section))
         if v2 and entries.system and entry["name"] == entries.system["before"]:
             lines.append("RULE-SET,SYSTEM," + entries.system["policy"])
         lines.append(render_call(entry, lambda name: base_url.rstrip("/") + "/" + name + ".list"))

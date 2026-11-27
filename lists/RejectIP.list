@@ -1,7 +1,3 @@
-# RejectIP — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 IP-CIDR,119.29.29.98/31
 IP-CIDR,180.76.2.18/32
 IP-CIDR,180.76.76.112/32

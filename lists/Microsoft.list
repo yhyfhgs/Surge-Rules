@@ -1,7 +1,3 @@
-# Microsoft — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN,account.live.com
 DOMAIN,activation.sls.microsoft.com
 DOMAIN,admin.microsoft.com
@@ -41,6 +37,7 @@ DOMAIN,officepreviewredir.microsoft.com
 DOMAIN,officeredir.microsoft.com
 DOMAIN,p.sfx.ms
 DOMAIN,posarprodcssservice.accesscontrol.windows.net
+DOMAIN,production-copilot-host-westus.webpubsub.azure.com
 DOMAIN,purview.microsoft.com
 DOMAIN,r.office.microsoft.com
 DOMAIN,redemptionservices.accesscontrol.windows.net
@@ -61,6 +58,7 @@ DOMAIN-SUFFIX,auth.microsoft.com
 DOMAIN-SUFFIX,bing.com
 DOMAIN-SUFFIX,bing.net
 DOMAIN-SUFFIX,bingapis.com
+DOMAIN-SUFFIX,bingstatic.com
 DOMAIN-SUFFIX,clarity.ms
 DOMAIN-SUFFIX,cloud.microsoft
 DOMAIN-SUFFIX,copilot.com

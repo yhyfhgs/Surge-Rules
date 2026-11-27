@@ -1,10 +1,3 @@
-# AUTO-GENERATED — Clash(Mihomo) classical 规则，由 ../lists/Domestic.list 派生
-# 勿手工编辑；修改 Surge 源后运行 python3 tools/surge2clash.py 重新生成
-
-# Domestic — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN,cn.download.nvidia.com
 DOMAIN,config.ubnt.com
 DOMAIN,detectportal.firefox.com
@@ -88,6 +81,7 @@ DOMAIN-SUFFIX,ac.cn
 DOMAIN-SUFFIX,addlink.cn
 DOMAIN-SUFFIX,admaster.com.cn
 DOMAIN-SUFFIX,admob-cn.com
+DOMAIN-SUFFIX,ai-indeed.com
 DOMAIN-SUFFIX,aicdn.com
 DOMAIN-SUFFIX,aicoinstorge.com
 DOMAIN-SUFFIX,air-matters.com
@@ -198,6 +192,7 @@ DOMAIN-SUFFIX,didiglobal.com
 DOMAIN-SUFFIX,didistatic.com
 DOMAIN-SUFFIX,digicert.cn
 DOMAIN-SUFFIX,digicert.com
+DOMAIN-SUFFIX,dittocdn.com
 DOMAIN-SUFFIX,dizzylab.net
 DOMAIN-SUFFIX,dl.bscstorage.net
 DOMAIN-SUFFIX,dl.eccdnx.com
@@ -502,6 +497,7 @@ DOMAIN-SUFFIX,sankuai.com
 DOMAIN-SUFFIX,saxyit.com
 DOMAIN-SUFFIX,secure.globalsign.com
 DOMAIN-SUFFIX,segmentfault.com
+DOMAIN-SUFFIX,senseavatar.com
 DOMAIN-SUFFIX,sensorsdata.cn
 DOMAIN-SUFFIX,sevencdn.com
 DOMAIN-SUFFIX,sharepoint.cn

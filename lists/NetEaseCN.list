@@ -1,7 +1,3 @@
-# NetEaseCN — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN-SUFFIX,126.am
 DOMAIN-SUFFIX,126.com
 DOMAIN-SUFFIX,126.fm
@@ -89,6 +85,7 @@ DOMAIN-SUFFIX,qiyukf.net
 DOMAIN-SUFFIX,static163.net
 DOMAIN-SUFFIX,tx163.com
 DOMAIN-SUFFIX,yaoluu.com
+DOMAIN-SUFFIX,ydshengxue.com
 DOMAIN-SUFFIX,ydstatic.cn
 DOMAIN-SUFFIX,ydstatic.com
 DOMAIN-SUFFIX,yeah.net

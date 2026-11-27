@@ -1,9 +1,6 @@
-# AUTO-GENERATED — Clash(Mihomo) classical 规则，由 ../lists/PrivateLAN.list 派生
-# 勿手工编辑；修改 Surge 源后运行 python3 tools/surge2clash.py 重新生成
-
-# PrivateLAN — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
+DOMAIN,localhost.weixin.qq.com
+DOMAIN,localhost.work.weixin.qq.com
+DOMAIN,loopback.nssurge.com
 
 DOMAIN-SUFFIX,1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa
 DOMAIN-SUFFIX,10.in-addr.arpa

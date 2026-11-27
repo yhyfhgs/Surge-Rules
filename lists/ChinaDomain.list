@@ -1,5 +1,3 @@
-# Machine-managed mainland long-tail fallback; regenerate with tools/regen_chinadomain.py and put manual rules in Domestic.
-
 DOMAIN,1-fss24-s0.streamhoster.com
 DOMAIN,14033.live.streamtheworld.com
 DOMAIN,156zy.suyunbo.tv

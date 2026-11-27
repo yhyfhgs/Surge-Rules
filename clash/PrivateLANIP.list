@@ -1,10 +1,3 @@
-# AUTO-GENERATED — Clash(Mihomo) classical 规则，由 ../lists/PrivateLANIP.list 派生
-# 勿手工编辑；修改 Surge 源后运行 python3 tools/surge2clash.py 重新生成
-
-# PrivateLANIP — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 IP-CIDR,0.0.0.0/8
 IP-CIDR,10.0.0.0/8
 IP-CIDR,100.64.0.0/10

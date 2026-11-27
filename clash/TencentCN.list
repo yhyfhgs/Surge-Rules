@@ -1,10 +1,3 @@
-# AUTO-GENERATED — Clash(Mihomo) classical 规则，由 ../lists/TencentCN.list 派生
-# 勿手工编辑；修改 Surge 源后运行 python3 tools/surge2clash.py 重新生成
-
-# TencentCN — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN,slife.xy-asia.com
 
 DOMAIN-SUFFIX,001dl.cn
@@ -1584,6 +1577,7 @@ DOMAIN-SUFFIX,tencentfilm.com
 DOMAIN-SUFFIX,tencentfoundation.org
 DOMAIN-SUFFIX,tencentga.com
 DOMAIN-SUFFIX,tencentgames.co
+DOMAIN-SUFFIX,tencentgames.com
 DOMAIN-SUFFIX,tencentgames.us
 DOMAIN-SUFFIX,tencentgme.com
 DOMAIN-SUFFIX,tencentgoosefs.cn
@@ -1688,6 +1682,7 @@ DOMAIN-SUFFIX,tengmed.com
 DOMAIN-SUFFIX,tengyunqq.com
 DOMAIN-SUFFIX,tenovatech.com
 DOMAIN-SUFFIX,tenpay.com
+DOMAIN-SUFFIX,tenpayglobal.com
 DOMAIN-SUFFIX,tensure.com
 DOMAIN-SUFFIX,tenwukong.com
 DOMAIN-SUFFIX,teoacc.com

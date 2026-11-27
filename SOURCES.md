@@ -287,3 +287,70 @@ curated service list, list order, provider manifest or production URL changes.
 
 `sources.lock.json` records the new ChinaIP pin and the holdback and retention
 notes with RDAP links. Per-range MMDB and RDAP results stay outside the repository.
+
+## 2026-11-28 full upstream refresh and comment-free distribution
+
+All 415 tracked inputs across 11 repositories and 13 branch heads were fetched
+and re-verified (`fetch_locked.py --network --check` 119/119 changed entries
+verified): 283 byte-identical, 119 content-changed, 8 order/comment-only, and 5
+unchanged branch revisions. `routing_review.inputs` now pins all 415 files at
+their 2026-11-28 revisions:
+
+- `blackmatrix7/ios_rule_script@0b6897dc17e0` (`master`; ChinaIP and ChinaDomain
+  already matched this pin from 2026-11-21; Steam/Game/TikTok/Lan/Proxy deltas
+  reviewed here)
+- `Loyalsoldier/surge-rules@ec30a2501c64` (`master`) and `762036424514` (`release`)
+- `Loyalsoldier/geoip@74979bc45fae` (`master`)
+- `MetaCubeX/meta-rules-dat@4178770badec` (`master`) and `59032b3daac1` (`meta`)
+- `Repcz/Tool@ee234fc24151` (`X`)
+- `SukkaLab/ruleset.skk.moe@b9f4e6c15e91` (`master`)
+- `SukkaW/Surge@23305dc014de` (`master`)
+- `VPSDance/ai-proxy-rules@8e4fadcb0357` (`main`)
+- `VirgilClyne/GetSomeFries@b4aa767bcbc4` (`main`, unchanged)
+- `hagezi/dns-blocklists@cbc24d4fd89d` (`main`)
+- `v2fly/domain-list-community@f68dab92e2ce` (`master`)
+
+Curated updates across 17 lists (+152/−4, net +148 rules; 53 lists, 141,340
+source rules):
+
+- **AI and big-tech ecosystems:** AI +7 (`ant.dev`, `artificialanalysis.ai`,
+  `claudeacademy.com`, `context7.com`, `elevenlabsusercontent.com`,
+  `magnific.com`, `typesafe.ai`); Google +1 (`gemma.ai`); Meta +1
+  (`metaaiusercontent.com`, NS `*.ns.facebook.com`, documented A10 private-PSL
+  exemption matching `oaiusercontent.com`/`claudeusercontent.com`); Twitter/X +1
+  (`grokbot.com` -> `https://x.ai/bot`); Microsoft +2
+  (`production-copilot-host-westus.webpubsub.azure.com`, `bingstatic.com`).
+  Withheld: `chatbotclaude.com`, blanket `mchost.guru`, `metaaivm.com`,
+  Microsoft telemetry domains, and Sukka's 419 Azure `/32` OpenAI Voice IPs
+  (shared cloud `/32`s do not establish AIIP ownership).
+- **Social, streaming and games:** TikTok +3 (`capcutapi.com`, `capcutapi.us`,
+  `tiktokvapp.com`); SocialOthers +1 (`bsky.chat` alongside `bsky.app`);
+  Streaming +11 (Disney/BAMTech/Pixar/Lucasfilm/Freeform and HBO/HBO Max EU);
+  Games +18 (Valve `dota2.com`, `steamconnecttest.com`, `valve.net`, CD Projekt
+  Red, Cygames, GameBanana, Project Moon, Thunderstore); GamesIP +12 Valve
+  Corporation AS32590 CIDRs from `blackmatrix7/Steam.list`, verified against
+  GeoLite2-ASN and non-overlapping with ChinaIP/other IP sets.
+- **DownloadCDN and ProxyGFW:** DownloadCDN +32 corroborated exact CDN/download
+  hosts (`cdn.altstore.io`, `public.popclip.app`, `cf-images.*.prod.boltdns.net`,
+  etc., withholding embedded consent/auth/monetization widgets); ProxyGFW +53/−4
+  (44 unowned blocked domains from `Loyalsoldier/gfw.txt` and
+  `blackmatrix7/Proxy_All.list` plus 9 corroborated services/tools including
+  `npmx.dev`, `hysteria.network`, `nxtrace.org`, `eff.org`, `element.io`,
+  `getmonero.org`, `githubhelp.com`, `pocketcasts.com`, `write.as`; 4 redundant
+  subdomains removed).
+- **PrivateLAN and domestic:** PrivateLAN +3 (`localhost.weixin.qq.com`,
+  `localhost.work.weixin.qq.com`, `loopback.nssurge.com`, all resolving to
+  `127.0.0.1`); TencentCN +2 (`tencentgames.com`, `tenpayglobal.com`);
+  ByteDanceCN +1 (`doubaoapps.com`); NetEaseCN +1 (`ydshengxue.com`);
+  Domestic +3 (`ai-indeed.com`, `dittocdn.com`, `senseavatar.com`).
+- **Machine layers & TelegramIP:** `blackmatrix7_china_ip` (`0b6897dc17e0`)
+  rebuilds with `diff = 0` (11,063 CIDRs); ChinaDomain remains at its 2026-11-21
+  admitted snapshot on the same revision; official Telegram CIDRs match
+  `TelegramIP.list` (with existing RDAP-verified `/20`) unchanged.
+- **Comment-free format:** All `#` comment lines were stripped from all 53
+  `lists/*.list`, 53 `clash/*.list`, `clash/rule-providers.yaml`, 14
+  `overlays/sources/*.list`, 34 `overlays/{surge,clash}/*.list`,
+  `overlays/clash/rule-providers.yaml`, and `config/mihomo-runtime.yaml`;
+  renderers (`render_surge_rules.py`, `prepare_profiles.py`, `device_profiles.py`,
+  `surge2clash.py`, `device_overlays.py`, `collapse_cidr.py`, `rebuild.py`,
+  `regen_chinadomain.py`) emit comment-free outputs.

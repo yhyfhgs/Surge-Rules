@@ -1,7 +1,3 @@
-# TikTok — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN,lf16-campaign.ttlstatic.com
 DOMAIN,lf16-csp.oecstatic.com
 DOMAIN,lf16-effectcdn.byteeffecttos-g.com
@@ -35,6 +31,8 @@ DOMAIN-SUFFIX,byteoversea.com
 DOMAIN-SUFFIX,byteoversea.net
 DOMAIN-SUFFIX,bytetcdn.com
 DOMAIN-SUFFIX,capcut.com
+DOMAIN-SUFFIX,capcutapi.com
+DOMAIN-SUFFIX,capcutapi.us
 DOMAIN-SUFFIX,capcutstatic.com
 DOMAIN-SUFFIX,hypic.com
 DOMAIN-SUFFIX,ibytedtos.com
@@ -73,6 +71,7 @@ DOMAIN-SUFFIX,tiktokv.com.edgekey.net
 DOMAIN-SUFFIX,tiktokv.com.edgesuite.net
 DOMAIN-SUFFIX,tiktokv.eu
 DOMAIN-SUFFIX,tiktokv.us
+DOMAIN-SUFFIX,tiktokvapp.com
 DOMAIN-SUFFIX,tiktokw.us
 DOMAIN-SUFFIX,tlivecdn.com
 DOMAIN-SUFFIX,tlivepush.com

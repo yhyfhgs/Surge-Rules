@@ -1,10 +1,3 @@
-# AUTO-GENERATED — Clash(Mihomo) classical 规则，由 ../lists/ByteDanceCN.list 派生
-# 勿手工编辑；修改 Surge 源后运行 python3 tools/surge2clash.py 重新生成
-
-# ByteDanceCN — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN,trae-api-cn.mchost.guru
 
 DOMAIN-SUFFIX,2333333333333.com
@@ -94,6 +87,7 @@ DOMAIN-SUFFIX,dongchediapp.com
 DOMAIN-SUFFIX,dou.top
 DOMAIN-SUFFIX,doubao.cn
 DOMAIN-SUFFIX,doubao.com
+DOMAIN-SUFFIX,doubaoapps.com
 DOMAIN-SUFFIX,douyin.com
 DOMAIN-SUFFIX,douyinact.com
 DOMAIN-SUFFIX,douyinact.net

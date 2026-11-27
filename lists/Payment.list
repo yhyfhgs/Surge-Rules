@@ -1,7 +1,3 @@
-# Payment — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN,checkout.square.site
 DOMAIN,connect.squareupsandbox.com
 DOMAIN,pay.paddle.io

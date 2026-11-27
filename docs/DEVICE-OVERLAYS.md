@@ -9,7 +9,7 @@ responsible for selecting overlays and preserving device-specific behavior.
 ## Public and private boundary
 
 Publish only reviewed, generic service selectors. The source files under
-`overlays/sources/` contain policy-free rules and English comments. The builder
+`overlays/sources/` contain policy-free rules without comments. The builder
 never reads archived profiles, inventories, traffic, or private local lists.
 The original private evidence was used for a one-time scoped selector review,
 not made into a reproducible private-file dependency.
@@ -25,8 +25,8 @@ Deliberately **not** exported:
 
 The standard `100.64.0.0/10` and `fd7a:115c:a1e0::/48` protocol allocations are
 public selectors, not peer inventory. The owner explicitly approved the single
-campus destination `10.129.167.101/32` for this public overlay. Its source comment
-is deliberately neutral; no server identity or purpose is published. These are
+campus destination `10.129.167.101/32` for this public overlay. No server
+identity or purpose is published. These are
 narrow validation exceptions, not permission to publish other private networks. `::/0` is admitted only for the IPv6Any guard
 selector, which private profiles always combine with LAN, campus and China
 exclusions; it never becomes a routing owner.
@@ -301,7 +301,7 @@ temporary fixtures, never private profiles.
 Rebuild after any dependency change, including PKU/Academic/campus-services.
 Review the public source/manifest/output diff and run the common
 [maintenance validation workflow](MAINTENANCE.md#validate-a-change) for the
-parent routing batch. `update.sh` validates the overlays and includes all 34
+parent routing batch. `update.sh` validates the overlays and includes all 36
 generated artifacts in its publication/CDN gate. When preserving unrelated
 uncommitted work, stage the reviewed release paths explicitly and use
 `SURGE_RELEASE_STAGED_ONLY=1`; the publisher checks staged source/output bytes

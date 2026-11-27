@@ -376,6 +376,13 @@
     },
     {
       "check": "A10",
+      "file": "Meta.list",
+      "kind": "psl-private",
+      "rule": "DOMAIN-SUFFIX,metaaiusercontent.com",
+      "reason": "2026-11-28 上游刷新：Meta AI 第一方用户内容域（NS 归属 *.ns.facebook.com），PSL PRIVATE 以 *.metaaiusercontent.com 隔离用户内容 cookie 作用域，注册者唯一，与 oaiusercontent.com / claudeusercontent.com 判据一致。"
+    },
+    {
+      "check": "A10",
       "file": "SocialOthers.list",
       "kind": "psl-private",
       "rule": "DOMAIN-SUFFIX,discordsays.com",

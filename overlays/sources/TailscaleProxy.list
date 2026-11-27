@@ -1,4 +1,3 @@
-# Common website/account exceptions; exact hosts, not transport suffixes.
 DOMAIN,tailscale.com
 DOMAIN,www.tailscale.com
 DOMAIN,wwwv2.tailscale.com

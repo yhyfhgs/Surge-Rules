@@ -1,7 +1,3 @@
-# Academic — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN-SUFFIX,aaai.org
 DOMAIN-SUFFIX,acm.org
 DOMAIN-SUFFIX,aeaweb.org

@@ -79,8 +79,11 @@ def convert_file(name):
         for lineno, raw in enumerate(f, 1):
             line = raw.rstrip("\n")
             stripped = line.strip()
-            if not stripped or stripped.startswith("#"):
-                body.append(line)
+            if not stripped:
+                if body and body[-1] != "":
+                    body.append("")
+                continue
+            if stripped.startswith("#"):
                 continue
             rtype = stripped.split(",", 1)[0].strip().upper()
             if rtype in PASSTHROUGH:
@@ -97,28 +100,26 @@ def convert_file(name):
 
 # ── 渲染产物（纯函数，不落盘）───────────────────────────────────────────────
 def render_list(name, body, dropped):
-    header = [
-        "# AUTO-GENERATED — Clash(Mihomo) classical 规则，由 ../lists/%s 派生" % name,
-        "# 勿手工编辑；修改 Surge 源后运行 python3 tools/surge2clash.py 重新生成",
-    ]
-    if dropped:
-        detail = ", ".join("%s x %d" % (k, v) for k, v in sorted(dropped.items()))
-        header.append("# 已剔除 Clash 不支持的规则: %s" % detail)
-    header.append("")
-    return "\n".join(header + body).rstrip("\n") + "\n"
+    while body and not body[0].strip():
+        body = body[1:]
+    while body and not body[-1].strip():
+        body = body[:-1]
+    if not body:
+        return ""
+    return "\n".join(body) + "\n"
 
 
 def render_providers(routing):
     template = os.path.join(REPO_ROOT, "config", "mihomo-runtime.yaml")
     with open(template, encoding="utf-8") as handle:
-        runtime = handle.read().rstrip()
+        runtime_lines = [
+            line for line in handle.read().splitlines()
+            if not line.lstrip().startswith("#")
+        ]
+    while runtime_lines and not runtime_lines[0].strip():
+        runtime_lines.pop(0)
+    runtime = "\n".join(runtime_lines).rstrip()
     lines = [
-        "# AUTO-GENERATED — edit lists/, config/routing.json or config/mihomo-runtime.yaml.",
-        "# Replace the corresponding top-level sections in your private Mihomo config.",
-        "# Supply the manifest policy groups and a Proxy group with a real remote exit.",
-        "# Source rules are lossless; SYSTEM has no portable equivalent; LAN uses GEOIP,lan.",
-        "# Global sniffing approximates Surge extended-matching; it is not identical.",
-        "# See docs/CLASH.md for DNS scope, bootstrap and deployment verification.",
         runtime,
         "",
         "rule-providers:",

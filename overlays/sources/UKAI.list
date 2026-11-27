@@ -1,5 +1,3 @@
-# Exact existing UK inline AI exception selectors, preserving order and match types.
-# Keep the surrounding ModelDownloadCDN, AI, AIIP and final-policy behavior private.
 DOMAIN-SUFFIX,gemini.google.com
 DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,aistudio.google.com

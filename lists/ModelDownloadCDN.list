@@ -1,7 +1,3 @@
-# ModelDownloadCDN — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN,cas-server.xethub-eu.hf.co
 DOMAIN,transfer.xethub-eu.hf.co
 

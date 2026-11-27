@@ -297,7 +297,8 @@ def render_target(src, by_type, target):
         if t not in by_type:
             continue
         blocks.append("\n".join("%s,%s%s" % (t, n, param) for n in sorted(by_type[t])))
-    return "\n".join(header) + "\n\n" + "\n\n".join(blocks) + "\n"
+    prefix = ("\n".join(header) + "\n\n") if header else ""
+    return prefix + "\n\n".join(blocks) + "\n"
 
 
 # ── 主流程 ──────────────────────────────────────────────────────────────────

@@ -1,7 +1,3 @@
-# ChinaTLD — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN-SUFFIX,cn
 DOMAIN-SUFFIX,xn--55qx5d
 DOMAIN-SUFFIX,xn--fiqs8s

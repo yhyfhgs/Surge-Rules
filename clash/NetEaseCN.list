@@ -1,10 +1,3 @@
-# AUTO-GENERATED — Clash(Mihomo) classical 规则，由 ../lists/NetEaseCN.list 派生
-# 勿手工编辑；修改 Surge 源后运行 python3 tools/surge2clash.py 重新生成
-
-# NetEaseCN — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN-SUFFIX,126.am
 DOMAIN-SUFFIX,126.com
 DOMAIN-SUFFIX,126.fm
@@ -92,6 +85,7 @@ DOMAIN-SUFFIX,qiyukf.net
 DOMAIN-SUFFIX,static163.net
 DOMAIN-SUFFIX,tx163.com
 DOMAIN-SUFFIX,yaoluu.com
+DOMAIN-SUFFIX,ydshengxue.com
 DOMAIN-SUFFIX,ydstatic.cn
 DOMAIN-SUFFIX,ydstatic.com
 DOMAIN-SUFFIX,yeah.net

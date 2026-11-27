@@ -1,7 +1,3 @@
-# Japan — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN-SUFFIX,ahamo.com
 DOMAIN-SUFFIX,amazon.co.jp
 DOMAIN-SUFFIX,ana.co.jp

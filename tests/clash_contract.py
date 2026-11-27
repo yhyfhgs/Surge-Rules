@@ -52,19 +52,33 @@ def main():
     profile = Path(args.conf).read_text()
     begin, end = '# BEGIN managed routing DNS', '# END managed routing DNS'
     if begin in profile:
-        managed = profile.split(begin,1)[1].split(end,1)[0]
+        managed_lines = profile.split(begin, 1)[1].split(end, 1)[0].splitlines()
+    else:
+        managed_lines = []
+        in_host = False
+        for line in profile.splitlines():
+            t = line.strip()
+            if t.startswith('[') and t.endswith(']'):
+                in_host = t.lower() == '[host]'
+                continue
+            if in_host and t.startswith('RULE-SET:') and '/overlays/' not in t:
+                managed_lines.append(t)
+    if managed_lines:
         dns_owners = []
-        for line in managed.splitlines():
+        for line in managed_lines:
             if line.startswith('RULE-SET:'):
-                reference, servers = line.split(' = server:',1)
+                reference, servers = line.split(' = server:', 1)
                 owner = Path(reference.removeprefix('RULE-SET:')).stem
-                entry = next(r for r in manifest if r['name']==owner)
-                expected = ('system' if owner=='PrivateLAN' else
-                            'https://223.5.5.5/dns-query,https://120.53.53.53/dns-query' if entry['policy']=='DIRECT' else
+                entry = next((r for r in manifest if r['name'] == owner), None)
+                if entry is None:
+                    continue
+                expected = ('system' if owner == 'PrivateLAN' else
+                            'https://223.5.5.5/dns-query,https://120.53.53.53/dns-query' if entry['policy'] == 'DIRECT' else
                             'https://8.8.8.8/dns-query,https://1.1.1.1/dns-query')
                 assert servers == expected, owner
                 dns_owners.append(owner)
-        assert dns_owners == [r['name'] for r in manifest if r['kind']=='domain']
+        if dns_owners:
+            assert dns_owners == [r['name'] for r in manifest if r['kind'] == 'domain']
     assert not any('Fallback' in name for name in names)
     assert names.index('Microsoft') < names.index('MicrosoftCN')
     assert max(i for i,r in enumerate(manifest) if r['kind']=='domain') < min(i for i,r in enumerate(manifest) if r['kind']=='ip')

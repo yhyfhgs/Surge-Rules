@@ -291,5 +291,128 @@
       {"host": "55xiu.com"}
     ],
     "assert": {"policy": "DIRECT", "no_dns_leak": true}
+  },
+  {
+    "name": "refresh_20261128_ai_and_ecosystems",
+    "desc": "2026-11-28 上游刷新：独立 AI 归 AI，Google/Meta/xAI/Microsoft 生态 AI 跟随各自属主",
+    "requests": [
+      {"host": "ant.dev"},
+      {"host": "claudeacademy.com"},
+      {"host": "artificialanalysis.ai"},
+      {"host": "context7.com"},
+      {"host": "elevenlabsusercontent.com"},
+      {"host": "magnific.com"},
+      {"host": "console.typesafe.ai"}
+    ],
+    "assert": {"same_policy": true, "policy": "AI", "no_dns_leak": true}
+  },
+  {
+    "name": "refresh_20261128_bigtech_ecosystem_additions",
+    "desc": "2026-11-28 上游刷新：Google Gemma、Meta AI 用户内容、xAI Grok Bot 与 Microsoft Copilot/Bing 静态域归 Google-X-Meta-MS",
+    "requests": [
+      {"host": "gemma.ai"},
+      {"host": "media.metaaiusercontent.com"},
+      {"host": "grokbot.com"},
+      {"host": "production-copilot-host-westus.webpubsub.azure.com"},
+      {"host": "r.bingstatic.com"}
+    ],
+    "assert": {"same_policy": true, "policy": "Google-X-Meta-MS", "no_dns_leak": true}
+  },
+  {
+    "name": "refresh_20261128_social_streaming_games",
+    "desc": "2026-11-28 上游刷新：TikTok/CapCut/Bluesky、Disney/HBO 流媒体与 Steam/CDPR/Valve AS32590 游戏规则生效",
+    "requests": [
+      {"host": "capcutapi.com"},
+      {"host": "capcutapi.us"},
+      {"host": "tiktokvapp.com"},
+      {"host": "bsky.chat"}
+    ],
+    "assert": {"same_policy": true, "policy": "社交媒体", "no_dns_leak": true}
+  },
+  {
+    "name": "refresh_20261128_games_and_valve_as32590",
+    "desc": "2026-11-28 上游刷新：Valve/CDPR/Thunderstore 域名及 AS32590 网段走游戏策略",
+    "requests": [
+      {"host": "www.dota2.com"},
+      {"host": "steamconnecttest.com"},
+      {"host": "valve.net"},
+      {"host": "www.cdprojektred.com"},
+      {"host": "www.cyberpunk.net"},
+      {"host": "thunderstore.io"},
+      {"ip": "155.133.224.1"},
+      {"ip": "162.254.192.1"},
+      {"ip": "208.78.164.1"}
+    ],
+    "assert": {"same_policy": true, "policy": "游戏", "no_dns_leak": true}
+  },
+  {
+    "name": "refresh_20261128_streaming_additions",
+    "desc": "2026-11-28 上游刷新：Disney 与 HBO 第一方服务域走流媒体",
+    "requests": [
+      {"host": "www.20thcenturystudios.com"},
+      {"host": "www.bamtech.net"},
+      {"host": "www.pixar.com"},
+      {"host": "www.lucasfilm.com"},
+      {"host": "hbomax.eu"},
+      {"host": "homeboxoffice.com"}
+    ],
+    "assert": {"same_policy": true, "policy": "流媒体", "no_dns_leak": true}
+  },
+  {
+    "name": "refresh_20261128_download_and_proxygfw",
+    "desc": "2026-11-28 上游刷新：精确 CDN/下载主机归下载，阻断及海外工具域归 Proxy，不扩张嵌件或遥测域",
+    "requests": [
+      {"host": "cdn.altstore.io"},
+      {"host": "public.popclip.app"},
+      {"host": "cf-images.ap-southeast-1.prod.boltdns.net"}
+    ],
+    "assert": {"same_policy": true, "policy": "下载", "no_dns_leak": true}
+  },
+  {
+    "name": "refresh_20261128_proxygfw_and_direct_additions",
+    "desc": "2026-11-28 上游刷新：新增 ProxyGFW 域走 Proxy",
+    "requests": [
+      {"host": "npmx.dev"},
+      {"host": "hysteria.network"},
+      {"host": "www.nxtrace.org"},
+      {"host": "www.eff.org"},
+      {"host": "element.io"},
+      {"host": "write.as"},
+      {"host": "123av.org"},
+      {"host": "nextapple.com"}
+    ],
+    "assert": {"same_policy": true, "policy": "Proxy", "no_dns_leak": true}
+  },
+  {
+    "name": "refresh_20261128_private_and_domestic_additions",
+    "desc": "2026-11-28 上游刷新：本地回环主机与国内厂商/AI 域走直连",
+    "requests": [
+      {"host": "localhost.weixin.qq.com"},
+      {"host": "localhost.work.weixin.qq.com"},
+      {"host": "loopback.nssurge.com"},
+      {"host": "tenpayglobal.com"},
+      {"host": "tencentgames.com"},
+      {"host": "doubaoapps.com"},
+      {"host": "ydshengxue.com"},
+      {"host": "ai-indeed.com"},
+      {"host": "senseavatar.com"},
+      {"host": "dittocdn.com"}
+    ],
+    "assert": {"policy": "DIRECT", "no_dns_leak": true}
+  },
+  {
+    "name": "refresh_20261128_withheld_candidates_remain_final",
+    "desc": "2026-11-28 上游刷新：未证实/遥测/嵌入式安全组件候选继续保留域名阶段 FINAL",
+    "requests": [
+      {"host": "chatbotclaude.com", "stage": "domain"},
+      {"host": "unknown.mchost.guru", "stage": "domain"},
+      {"host": "metaaivm.com", "stage": "domain"},
+      {"host": "cdn.priv.center", "stage": "domain"},
+      {"host": "cdn.protect.clerk.com", "stage": "domain"},
+      {"host": "assets.monetizationos.com", "stage": "domain"},
+      {"host": "data.microsoft.com", "stage": "domain"},
+      {"host": "telemetry.microsoft.com", "stage": "domain"}
+    ],
+    "assert": {"policy": "Final"}
   }
 ]

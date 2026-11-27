@@ -3,6 +3,17 @@
 当前约定见 [现行决策](docs/DECISIONS.md)，操作流程见 [维护手册](docs/MAINTENANCE.md)。
 历史数字只代表对应批次，当前数量以检查输出为准。
 
+## [2026-11-28·全上游刷新与无注释化] 11 仓库 415 输入复核与全量 `.list` 去注释
+
+- 刷新并核验 11 个上游仓库、13 个分支头的全部 415 份复核输入（`fetch_locked.py --network --check` 119/119 变更项逐字节通过）：283 份字节未变、119 份内容变化、8 份仅排序/注释变化、5 份分支未动。保持既有 53 表名称、顺序、策略、修饰符、ChinaIP 排除/暂扣、ProxyGFW 过期拒收及 17 个设备覆盖层结构不变。
+- 17 张规则表更新（+152/−4，净增 148 条；全库 141,192 → 141,340 条）：
+  - AI +7（`ant.dev`、`artificialanalysis.ai`、`claudeacademy.com`、`context7.com`、`elevenlabsusercontent.com`、`magnific.com`、`typesafe.ai`）；Google +1（`gemma.ai`）；Meta +1（`metaaiusercontent.com`，NS 为 `*.ns.facebook.com`，按既有 A10 第一方用户内容域判据登记豁免）；Twitter +1（`grokbot.com`）；Microsoft +2（Copilot 精确主机与 `bingstatic.com`）。OpenAI Voice 的 419 条 Azure `/32` 云 IP、微软遥测域、`chatbotclaude.com`、`mchost.guru` 宽父域及 `metaaivm.com` 继续暂扣。
+  - TikTok +3（`capcutapi.com/.us`、`tiktokvapp.com`）；SocialOthers +1（`bsky.chat`）；Streaming +11（Disney/BAMTech/Pixar/Lucasfilm/Freeform 及 HBO）；Games +18（Valve/CDPR/Cygames/GameBanana/Project Moon/Thunderstore）；GamesIP +12（Valve AS32590 专有网段，真实 ASN MMDB 校验且与 ChinaIP/其他 IP 表零重叠）。
+  - DownloadCDN +32（核验精确 CDN/下载主机，排除同意管理/认证/变现嵌件）；ProxyGFW +53/−4（Loyalsoldier/blackmatrix7 无专属属主阻断域及 `npmx.dev`/`hysteria.network`/`nxtrace.org`/`eff.org`/`element.io` 等第一方服务，移除 4 条被父域覆盖的同表冗余子域）。
+  - PrivateLAN +3（均解析到 `127.0.0.1` 的 `localhost.weixin.qq.com`、`localhost.work.weixin.qq.com`、`loopback.nssurge.com`）；TencentCN +2、ByteDanceCN +1、NetEaseCN +1、Domestic +3。
+  - 机器层 `blackmatrix7_china_ip`（`0b6897dc17e0`）重建 `diff = 0`（11,063 条）；ChinaDomain 保持同版本 2026-11-21 准入基线；Telegram 官方 CIDR 与现表一致。
+- 全量去注释：清除全部 53 份 `lists/*.list`、53 份 `clash/*.list`、`clash/rule-providers.yaml`、14 份 `overlays/sources/*.list`、34 份 `overlays/{surge,clash}/*.list`、`overlays/clash/rule-providers.yaml` 与 `config/mihomo-runtime.yaml` 中的所有 `#` 注释行；同步更新 `surge2clash.py`、`device_overlays.py`、`render_surge_rules.py`、`prepare_profiles.py`、`device_profiles.py`、`collapse_cidr.py`、`rebuild.py`、`regen_chinadomain.py` 与 `tests/clash_contract.py`，使无注释规则集与无注释 Surge `[Rule]`/`[Host]` 渲染结果通过全部测试与发布闸门。
+
 ## [2026-11-21·机器层刷新] ChinaIP/ChinaDomain 上游刷新与 IPv6 字面地址守卫覆盖层
 
 - ChinaIP 锁定输入升至 blackmatrix7 `0b6897dc`（2026-10-27）。经既有变换后，上游相对现表 +364/−12。只有 5 段同时被 RDAP 登记和真实 Country MMDB 完整区间确认为 CN 而接收：45.251.248.0/23、160.202.210.0/23、2402:7da0::/32、2402:7e20::/32、2402:7ee0::/32。其余 359 段多为境内企业的海外云网段（MMDB 为美国、新加坡、香港、德国、日本等），按“只暂扣新增覆盖”处理为 374 条暂扣，直连它们会把这些地区托管的网站绕出代理。按新鲜 RDAP 保留 8.210.152.255/32、183.91.63.0/24（香港）与 202.92.8.0/21（广东电信），2026-10-09 决定保留的 /48 不变；外国登记的上游删除项及无 CN 证据者随上游移出。净变化 +5/−8，共 11,063 条。

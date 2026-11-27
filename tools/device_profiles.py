@@ -166,7 +166,7 @@ def initialize(mac, ios, clash, gateway=None):
             text = merge_general_list(text, key, [],
                                       remove=servers + [s + '/32' for s in servers if ':' not in s] +
                                       [s + '/128' for s in servers if ':' in s])
-        text = replace_section(text, 'Rule', '# Generated at build time\nFINAL,Final,dns-failed')
+        text = replace_section(text, 'Rule', 'FINAL,Final,dns-failed')
         return replace_section(replace_section(text, 'Proxy', ''), 'Proxy Group', '')
     ios_nodes = assignments(section(i, 'Proxy')[2])
     ts = {n: v for n, v in ios_nodes.items() if v.split(',')[0].strip() == 'tailscale'}
@@ -403,8 +403,8 @@ def surge_profile(data, variant, routing):
     rule_lines = section(result, 'Rule')[2].splitlines()
     if campus_rules:
         index = next(i for i, line in enumerate(rule_lines) if '/Reject.list,' in line) + 1
-        rule_lines[index:index] = ['# Campus egress overlay'] + campus_rules
-    result = replace_section(result, 'Rule', '# Device-specific routing\n' + '\n'.join(extra + rule_lines))
+        rule_lines[index:index] = campus_rules
+    result = replace_section(result, 'Rule', '\n'.join(extra + rule_lines))
     return result
 
 

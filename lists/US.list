@@ -1,7 +1,3 @@
-# US — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN-SUFFIX,aa.com
 DOMAIN-SUFFIX,airuniversity.af.edu
 DOMAIN-SUFFIX,america.gov

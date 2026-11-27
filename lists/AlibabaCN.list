@@ -1,7 +1,3 @@
-# AlibabaCN — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN-SUFFIX,10029.com
 DOMAIN-SUFFIX,1688.com
 DOMAIN-SUFFIX,17lai.org

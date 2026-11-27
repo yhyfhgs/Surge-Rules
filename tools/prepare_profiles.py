@@ -108,15 +108,25 @@ def surge_candidate(original, routing, base, *, global_dns=None, direct_dns=None
     host=section(result,'Host')
     host_body=host[2] if host else ''
     host_body=re.sub(r'(?ms)^# BEGIN managed routing DNS\n.*?^# END managed routing DNS\n?', '',host_body)
-    managed=['# BEGIN managed routing DNS']
+    domain_names={entry['name'] for entry in routing if entry['kind']=='domain'}
+    kept_host=[]
+    for raw in host_body.splitlines():
+        s=raw.strip()
+        if s.startswith('RULE-SET:') and ' = server:' in s:
+            ref=s.split(' = server:',1)[0].removeprefix('RULE-SET:')
+            if '/overlays/' not in ref and Path(ref).stem in domain_names:
+                continue
+        kept_host.append(raw)
+    host_body='\n'.join(kept_host)
+    managed=[]
     for entry in routing:
         if entry['kind']=='domain':
             ref=base.rstrip('/')+'/'+entry['name']+'.list'
             servers=('system' if entry['name']=='PrivateLAN' else
                      direct_dns if entry['policy']=='DIRECT' else global_dns)
             managed.append('RULE-SET:'+ref+' = server:'+servers)
-    managed.append('# END managed routing DNS')
-    result=replace_section(result,'Host',host_body.rstrip()+'\n'+'\n'.join(managed))
+    prefix=host_body.rstrip()
+    result=replace_section(result,'Host',(prefix+'\n' if prefix else '')+'\n'.join(managed))
     mitm=section(result,'MITM')
     if mitm and re.search(r'(?m)^[ \t]*hostname[ \t]*=[ \t]*[^\s#]',mitm[2]):
         result=set_general(result,{'auto-quic-block':'true'})

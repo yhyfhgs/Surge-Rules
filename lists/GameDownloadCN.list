@@ -1,7 +1,3 @@
-# GameDownloadCN — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN,epicgames-download1-1251447533.file.myqcloud.com
 DOMAIN,st.dl.pinyuncloud.com
 DOMAIN,trts.baishancdnx.cn

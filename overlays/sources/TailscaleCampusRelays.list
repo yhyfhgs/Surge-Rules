@@ -1,4 +1,3 @@
-# Campus-only archived relay exceptions; do not generalize to every relay.
 DOMAIN-WILDCARD,derp??.tailscale.com
 DOMAIN,derp10c.tailscale.com
 DOMAIN,derp10d.tailscale.com

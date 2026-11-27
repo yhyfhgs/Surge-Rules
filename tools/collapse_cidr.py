@@ -177,7 +177,8 @@ def check_no_resolve(sections, add_missing):
 def render(header, sections):
     out = list(header)
     for sec in sections:
-        out.append("")
+        if out:
+            out.append("")
         out.extend(sec.comments)
         if sec.rtype in IP_TYPES:
             rows = []

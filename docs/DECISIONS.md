@@ -1,5 +1,29 @@
 # Current routing decisions
 
+## Full upstream refresh and comment-free distribution (2026-11-28)
+
+All 415 tracked upstream inputs across 11 repositories and 13 branches were
+refreshed and re-verified (`sources.lock.json:routing_review`, `SOURCES.md`).
+Seventeen lists changed (+152/−4, net +148 rules; 53 lists, 141,340 total source
+rules) while keeping all list names, routing order, policies, modifiers,
+ChinaIP exclusions/holdbacks, ProxyGFW expiry guards, and optional overlay
+structures unchanged.
+
+- Independent AI gains 7 evidenced domains; ecosystem AI follows its ecosystem
+  owner (Google `gemma.ai`, Meta `metaaiusercontent.com` with an A10 private-PSL
+  exemption matching `oaiusercontent.com`/`claudeusercontent.com`, Twitter/X
+  `grokbot.com`, Microsoft Copilot WebPubSub exact host & `bingstatic.com`).
+  Shared-cloud OpenAI Voice `/32` IPs, telemetry domains, `chatbotclaude.com`,
+  blanket `mchost.guru`, and `metaaivm.com` remain withheld.
+- GamesIP admits 12 Valve Corporation AS32590 CIDRs verified non-overlapping with
+  ChinaIP and existing IP sets. PrivateLAN adds `127.0.0.1` loopback hosts
+  (`localhost.weixin.qq.com`, `localhost.work.weixin.qq.com`,
+  `loopback.nssurge.com`).
+- All distributed rule files (`lists/*.list`, `clash/*.list`,
+  `clash/rule-providers.yaml`, `overlays/**/*.list`,
+  `overlays/clash/rule-providers.yaml`) and rendered Surge `[Rule]` / `[Host]`
+  sections are now emitted strictly without `#` comment lines.
+
 ## Machine-layer refresh and IPv6 literal guard (2026-11-21)
 
 ChinaIP follows blackmatrix7 `0b6897dc` only where RDAP registration and the

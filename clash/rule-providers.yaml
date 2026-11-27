@@ -1,13 +1,3 @@
-# AUTO-GENERATED — edit lists/, config/routing.json or config/mihomo-runtime.yaml.
-# Replace the corresponding top-level sections in your private Mihomo config.
-# Supply the manifest policy groups and a Proxy group with a real remote exit.
-# Source rules are lossless; SYSTEM has no portable equivalent; LAN uses GEOIP,lan.
-# Global sniffing approximates Surge extended-matching; it is not identical.
-# See docs/CLASH.md for DNS scope, bootstrap and deployment verification.
-# Source template for the generated Mihomo merge configuration.
-# Merge by REPLACING dns, tun, sniffer and rules, not appending subscription DNS.
-# Proxy must select a real remote proxy, with no DIRECT fallback.
-# Bootstrap resolves proxy hostnames only; use IP-literal nodes to avoid even that lookup.
 mode: rule
 geodata-mode: false
 ipv6: true

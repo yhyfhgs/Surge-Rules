@@ -1,7 +1,3 @@
-# GoogleIP — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 IP-CIDR,8.8.4.4/32
 IP-CIDR,8.8.8.8/32
 IP-CIDR,74.125.0.0/16

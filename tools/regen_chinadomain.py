@@ -793,19 +793,7 @@ def main(argv=None):
                 continue
             unique[(r["type"], r["value"])] = r
         kept = list(unique.values())
-        # Keep the repository's current header comment, as rebuild.py does.
-        header = ["# Machine-managed mainland long-tail fallback; regenerate with "
-                  "tools/regen_chinadomain.py and put manual rules in Domestic."]
-        if os.path.isfile(a.out):
-            existing = []
-            with open(a.out, encoding="utf-8") as f:
-                for line in f:
-                    if not line.startswith("#"):
-                        break
-                    existing.append(line.rstrip("\n"))
-            header = existing or header
         with open(a.out, "w", encoding="utf-8") as f:
-            f.write("\n".join(header) + "\n\n")
             for r in sorted(kept, key=lambda x: (x["type"] != "DOMAIN", x["value"])):
                 f.write(r["raw"] + "\n")
         print("wrote %s (%d 条)" % (a.out, len(kept)))

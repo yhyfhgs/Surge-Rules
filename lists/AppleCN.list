@@ -1,7 +1,3 @@
-# AppleCN — maintained routing owner.
-# Topology and matching options: config/routing.json.
-# Sources and review decisions: SOURCES.md.
-
 DOMAIN,apple-events.akamaized.net
 DOMAIN,apple.com.edgekey.net
 DOMAIN,appleworldwidedeveloper.hb-api.omtrdc.net
